@@ -12,7 +12,7 @@ This is a lattice proxy only. It says nothing about the Lean construction or the
 | Flow | Wilson flow to t = 0.5 (√(8t) = 2 lattice units) on every volume, RK3 step 0.025 |
 | Block fits | Block sizes up to L, with `--fit-min-ell 3` |
 
-**Why β = 2.3?** It is the coarsest end of the requested range. Topology decorrelates fast there (τ_int(Q) ≈ 0.5–0.8 at 5 updates between measurements), and a 12⁴ box is affordable. At β = 2.4 the same physical box needs a larger L. A rough literature scale, not measured here, puts L = 12 at about 2 fm.
+**Why β = 2.3?** It is the coarsest end of the requested range. Topology decorrelates fast there (τ_int(Q) ≈ 0.5–0.8 at 5 updates between measurements), and a 12⁴ box is affordable. At β = 2.4 the same physical box needs a larger L. A literature scale, not measured here, puts L = 12 at about 1.67 fm (Lucini & Teper, arXiv:hep-lat/0103027, Table 1: a√σ = 0.3108(17) at β = 2.30 on a 10⁴ lattice, same Wilson action with β = 4/g²; with √σ = 440 MeV, a ≈ 0.139 fm). The older ~2 fm figure came from a√σ = 0.3687(22) (Teper 1998 review, hep-th/9812187 Table 10), which runs high and is superseded. This is a reference scale only; the pilot does not measure σ.
 
 **Why these volumes?** Measured cost per configuration was about 0.5 s (6⁴), 0.8 s (8⁴), 1.8 s (10⁴) and 5.3 s (12⁴). The streams ran as 8 parallel single-thread processes. √(8t) = 2 is L/3 at L = 6, so 6⁴ is marginal. The fit is therefore also reported without it.
 

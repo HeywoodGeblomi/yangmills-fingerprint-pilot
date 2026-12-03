@@ -196,7 +196,54 @@ def main(argv=None):
           viol < 1e-14, f"max |violation| = {viol:.1e} over {len(A)} plaquette pairs + 2000 Haar pairs")
     info("runtime of checks 10-11 (Berdinsky cross-checks)", f"{time.time() - t_lean:.2f}s")
 
-    # 12. (optional) Q near integer after flow on 8^4
+    # 12. Reference value: Maxwell coupling fixed by non-invertible duality at a
+    #     self-dual point of 4d Z_N lattice gauge theory (Yamaguchi, arXiv:2612.03296).
+    #     Continuum Euclidean Maxwell action (eq. 2.5): S_tau = ∫ d^4x (1/(4 e^2)) F_μν F_μν,
+    #     with θ = 0 and τ = θ/(2π) + i (2π/e^2). At τ = i N the coupling is e^2 = 2π/N,
+    #     so the fine-structure constant is α := e^2/(4π) = 1/(2N) (Sec. 2.3). The
+    #     prediction (eq. 2.10): if T_w is in the photon phase and w = w̃, then α = 1/(2N).
+    #     For N = 4 this is α = 1/8 = 0.125. The lattice Maxwell action used to extract
+    #     the Coulomb coefficient (App. A) is S = (2 e^2)^{-1} Σ_{x,μ<ν} F_μν(x)^2, the
+    #     μ<ν discretization of (2.5), not a 1/(2e^2) continuum or Yang-Mills 1/(4g^2)
+    #     convention. Self-dual line for the Z_4 weight (3.1)-(3.2): e^{2 K_2} sinh K_1 = 1;
+    #     photon phase for K_1 > K_* ≃ 1.14.
+    #     Scope: conventions check only (the τ, e^2, α dictionary of eq. 2.5 and 2.10).
+    #     This is a Z_N abelian photon-phase prediction, not an SU(2) Wilson coupling,
+    #     not a fit target for this pilot, and not evidence about the mass gap. The
+    #     paper's N=4 Monte Carlo is not reproduced here.
+    N_zn = 4
+    e2_pred = 2.0 * np.pi / N_zn
+    alpha_from_e2 = e2_pred / (4.0 * np.pi)
+    alpha_pred = 1.0 / (2.0 * N_zn)
+    check("Z_N self-dual Maxwell coupling conventions (Yamaguchi arXiv:2612.03296 eq. 2.10)",
+          abs(alpha_from_e2 - alpha_pred) < 1e-15 and abs(alpha_pred - 0.125) < 1e-15,
+          f"N={N_zn}: e^2=2π/N={e2_pred:.16f}, α=e^2/(4π)={alpha_from_e2:.16f}, "
+          f"1/(2N)={alpha_pred:.16f} (S=∫(1/(4e^2))F^2, θ=0; conventions-check only, "
+          "not a fit target, no mass-gap content)")
+    info("Yamaguchi N=4 Coulomb α_eff, Table 1 (16^4, r=4-7; paper numbers, not a fit target)",
+         "prediction α=1/8=0.125; K1=1.2: 0.12830(57); K1=1.5: 0.12507(67); K1=2.0: 0.12439(71)")
+
+    # Scale-setting reference (not a fit target; pilot does not measure σ):
+    #     Lucini & Teper, arXiv:hep-lat/0103027, Table 1: a√σ = 0.3108(17) on a 10^4
+    #     lattice at β = 2.30 (the pilot's own β, no interpolation). Same Wilson
+    #     action, β = 4/g^2. With the conventional √σ = 440 MeV, a ≈ 0.139 fm, so
+    #     L = 12 is ≈ 1.67 fm. This supersedes the older a√σ = 0.3687(22)
+    #     (Teper 1998 review, hep-th/9812187 Table 10), which runs high.
+    info("scale-setting reference (Lucini & Teper, hep-lat/0103027 Table 1; not a fit target)",
+         "a√σ=0.3108(17) at β=2.30 on 10^4, Wilson β=4/g^2; with √σ=440 MeV, a≈0.139 fm, "
+         "L=12≈1.67 fm; supersedes 0.3687(22) (Teper hep-th/9812187 Table 10); pilot does not measure σ")
+
+    # Confining-phase check (phase check, not a fit target):
+    #     Berg & Clarke, arXiv:1612.07347, Table I (N_s → ∞): β_c = 2.299188(61) at
+    #     N_t=4, 2.426366(52) at N_t=6, 2.510363(71) at N_t=8. The pilot uses
+    #     symmetric L^4, so N_t = L. At β = 2.3 the coupling is below β_c for
+    #     N_t ≥ 6, so all four pilot lattices (6^4, 8^4, 10^4, 12^4) are confining;
+    #     6^4 is the closest call.
+    info("confining-phase check (Berg & Clarke, arXiv:1612.07347 Table I; not a fit target)",
+         "β_c=2.299188(61) (Nt=4), 2.426366(52) (Nt=6), 2.510363(71) (Nt=8); "
+         "pilot L^4 so Nt=L; β=2.3 is below β_c for Nt≥6, so 6^4–12^4 are confining (6^4 closest)")
+
+    # 13. (optional) Q near integer after flow on 8^4
     if not args.quick:
         dims8 = (8, 8, 8, 8)
         U8 = hot_start(dims8, rng)
